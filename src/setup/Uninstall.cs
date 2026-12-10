@@ -37,7 +37,6 @@ namespace WebpToJpegPng
             }
 
             string directory = Path.GetDirectoryName(Application.ExecutablePath);
-            string self = Application.ExecutablePath;
             Common.AppendLog("uninstall begin: " + directory);
             try { Directory.SetCurrentDirectory(Path.GetTempPath()); } catch { }
 
@@ -48,7 +47,10 @@ namespace WebpToJpegPng
             {
                 foreach (string file in Directory.GetFiles(directory))
                 {
-                    if (string.Equals(file, self, StringComparison.OrdinalIgnoreCase))
+                    if (string.Equals(
+                        Path.GetFileName(file),
+                        "Uninstall.exe",
+                        StringComparison.OrdinalIgnoreCase))
                     {
                         continue;
                     }
@@ -84,19 +86,28 @@ namespace WebpToJpegPng
             {
                 string cleanupScript = Path.Combine(
                     Path.GetTempPath(),
-                    "WebpToJpegPng-cleanup-" + Guid.NewGuid().ToString("N") + ".cmd");
+                    "WebpToJpegPng-cleanup-" + Guid.NewGuid().ToString("N") + ".ps1");
                 string cleanupContent =
-                    "@echo off\r\n" +
-                    "for /l %%i in (1,1,30) do (\r\n" +
-                    "  rmdir /s /q \"%~1\" 2>nul\r\n" +
-                    "  if not exist \"%~1\" exit /b 0\r\n" +
-                    "  ping 127.0.0.1 -n 2 >nul\r\n" +
-                    ")\r\n";
-                File.WriteAllText(cleanupScript, cleanupContent, Encoding.ASCII);
+                    "param([string]$Path)\r\n" +
+                    "for ($i = 0; $i -lt 30; $i++) {\r\n" +
+                    "  try { Remove-Item -LiteralPath $Path -Recurse -Force -ErrorAction Stop } catch { }\r\n" +
+                    "  if (-not (Test-Path -LiteralPath $Path)) { break }\r\n" +
+                    "  Start-Sleep -Seconds 1\r\n" +
+                    "}\r\n";
+                File.WriteAllText(cleanupScript, cleanupContent, new UTF8Encoding(true));
+
+                string powershell = Path.Combine(
+                    Environment.GetFolderPath(Environment.SpecialFolder.Windows),
+                    "System32",
+                    "WindowsPowerShell",
+                    "v1.0",
+                    "powershell.exe");
 
                 ProcessStartInfo info = new ProcessStartInfo();
-                info.FileName = "cmd.exe";
-                info.Arguments = "/c \"" + cleanupScript + "\" \"" + directory + "\"";
+                info.FileName = powershell;
+                info.Arguments =
+                    "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File \"" +
+                    cleanupScript + "\" -Path \"" + directory + "\"";
                 info.CreateNoWindow = true;
                 info.UseShellExecute = false;
                 info.WindowStyle = ProcessWindowStyle.Hidden;
