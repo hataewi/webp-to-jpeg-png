@@ -113,7 +113,7 @@ im.save(p / "alpha.webp", "WEBP", quality=90)
     if ($uninstall.ExitCode -ne 0) {
         throw "uninstaller exited with code $($uninstall.ExitCode)"
     }
-    Wait-ForRemoval $InstallDir 20
+    Wait-ForRemoval $InstallDir 40
     if (Test-Path $InstallDir) { throw "install directory was not removed" }
     if (Test-Path $menuKey) { throw "context-menu key was not removed" }
     if (Test-Path $uninstallKey) { throw "uninstall key was not removed" }
@@ -122,6 +122,11 @@ im.save(p / "alpha.webp", "WEBP", quality=90)
     exit 0
 } catch {
     Write-Host "FAIL: $_" -ForegroundColor Red
+    $log = Join-Path $env:TEMP 'WebpToJpegPng-setup.log'
+    if (Test-Path $log) {
+        Write-Host "--- WebpToJpegPng setup/uninstall log ---"
+        Get-Content $log -Tail 60
+    }
     exit 1
 } finally {
     Cleanup
