@@ -55,8 +55,8 @@ jobs:
           $version = (Get-Content VERSION -Raw).Trim()
           $setup = "dist\WebPToJpegPng-Setup-$version.exe"
           $sums = "dist\SHA256SUMS.txt"
-          gh release view $tag 2>$null | Out-Null
-          if ($LASTEXITCODE -eq 0) {
+          $existing = @(gh release list --limit 100 --json tagName --jq '.[].tagName' 2>$null)
+          if ($existing -contains $tag) {
             gh release upload $tag $setup $sums --clobber
           } else {
             gh release create $tag $setup $sums `
