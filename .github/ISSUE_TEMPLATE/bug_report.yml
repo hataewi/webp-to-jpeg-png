@@ -1,0 +1,62 @@
+name: Bug report
+description: Report a problem with WebP to JPEG/PNG
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a problem. Please include the app version, Windows
+        version, and the relevant log lines.
+  - type: input
+    id: app-version
+    attributes:
+      label: App version
+      description: Shown in Settings → Apps or in the installer.
+      placeholder: "1.0.0"
+    validations:
+      required: true
+  - type: input
+    id: windows-version
+    attributes:
+      label: Windows version
+      placeholder: "Windows 10 22H2 / Windows 11 23H2"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Right-click a .webp file.
+        2. Choose "Convert WEBP to JPEG/PNG".
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: "Paste relevant lines from %LOCALAPPDATA%\\Programs\\WebpToJpegPng\\logs\\convert-YYYY-MM-DD.log"
+      render: text
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I started the installer from File Explorer, not from a sandboxed preview.
+          required: true
+        - label: I checked the existing issues.
+          required: true

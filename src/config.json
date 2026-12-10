@@ -1,0 +1,6 @@
+{
+  "jpeg_quality": 95,
+  "jpeg_subsampling": 0,
+  "on_conflict": "rename",
+  "preserve_metadata": true
+}

@@ -1,0 +1,24 @@
+# Build artifacts
+/build/
+/dist/
+/logs/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Visual Studio / C#
+.vs/
+bin/
+obj/
+*.user
+*.suo
+
+# OS / editor
+Thumbs.db
+desktop.ini
+*.tmp
+*.log
+.idea/

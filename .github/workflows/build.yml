@@ -1,0 +1,47 @@
+name: Build
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.7'
+          cache: 'pip'
+
+      - name: Install build dependencies
+        run: python -m pip install -r requirements-build.txt
+
+      - name: Build installer
+        shell: powershell
+        run: .\build.ps1
+
+      - name: Test installer
+        shell: powershell
+        run: |
+          $setup = Get-ChildItem .\dist\WebPToJpegPng-Setup-*.exe | Select-Object -First 1
+          if (-not $setup) { throw "No setup.exe was built" }
+          .\tests\install-test.ps1 -SetupPath $setup.FullName
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: WebPToJpegPng-Setup
+          path: |
+            dist\WebPToJpegPng-Setup-*.exe
+            dist\SHA256SUMS.txt
+          if-no-files-found: error

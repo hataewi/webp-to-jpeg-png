@@ -1,0 +1,17 @@
+THIRD-PARTY LICENSES
+====================
+
+This package bundles third-party components so that the converter can run
+without a separate Python or Pillow installation.
+
+See:
+
+- THIRD_PARTY_NOTICES.md
+- LICENSES/Python-3.12.txt
+- LICENSES/Pillow-12.3.0.txt
+- LICENSES/libwebp.txt
+- PYTHON_LICENSE.txt
+
+Python, Pillow, and libwebp are unmodified copies from the build environment.
+No warranty is provided. The software is supplied "as is", without warranty of
+any kind, express or implied.
