@@ -20,9 +20,7 @@
   <a href="https://github.com/hataewi/webp-to-jpeg-png/releases/latest"><b>Download the latest release</b></a>
 </p>
 
-<!-- Add screenshots here later, for example:
-     ![Context menu](docs/screenshot-context-menu.png)
--->
+<!-- Screenshots can be added here later. -->
 
 ## Features
 
@@ -190,6 +188,8 @@ LICENSES/                 Python, Pillow, libwebp license texts
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Please keep the installer
 self-contained, user-facing text in English, and do not commit build artifacts.
+
+Release history: [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 
