@@ -1,6 +1,8 @@
 name: Extract upstream licenses (temporary)
 
 on:
+  push:
+    branches: [security/deps-2026-12]
   workflow_dispatch:
 
 permissions:
