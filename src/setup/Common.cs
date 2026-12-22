@@ -18,7 +18,7 @@ namespace WebpToJpegPng
             get
             {
                 Version version = Assembly.GetExecutingAssembly().GetName().Version;
-                return version == null ? "1.0.0" : version.ToString(3);
+                return version == null ? "1.0.1" : version.ToString(3);
             }
         }
 

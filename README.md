@@ -58,7 +58,7 @@ Animated WebP files are converted using their first frame only.
 
 ## Installation
 
-1. Download `WebPToJpegPng-Setup-1.0.0.exe` from the
+1. Download `WebPToJpegPng-Setup-1.0.1.exe` from the
    [latest release](https://github.com/hataewi/webp-to-jpeg-png/releases/latest).
 2. Run it from File Explorer and click **Install**.
 3. Right-click a `.webp` file and choose **Convert WEBP to JPEG/PNG**.
@@ -114,8 +114,8 @@ and program files are removed. No administrator rights are required.
 Build requirements:
 
 - Windows 10/11 x64.
-- Python 3.12 x64 (tested with 3.12.7).
-- Pillow 12.3.0 (`pip install -r requirements-build.txt`).
+- Python 3.12 x64 (tested with 3.12.10).
+- Pillow 13.0.0 (`pip install -r requirements-build.txt`).
 - .NET Framework 4.8 (`csc.exe`).
 - Windows PowerShell 5.1.
 
@@ -142,7 +142,7 @@ GitHub Actions workflows, not committed to the repository.
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\install-test.ps1 `
-  -SetupPath .\dist\WebPToJpegPng-Setup-1.0.0.exe
+  -SetupPath .\dist\WebPToJpegPng-Setup-1.0.1.exe
 ```
 
 The install test writes to `HKCU` and must run in a normal Windows session, not

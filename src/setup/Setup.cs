@@ -225,16 +225,19 @@ namespace WebpToJpegPng
                 return "Invalid install directory: " + installDir;
             }
 
-            if (Directory.Exists(installDir) &&
-                !File.Exists(Path.Combine(installDir, "pythonw.exe")))
+            bool existingInstall =
+                File.Exists(Path.Combine(installDir, "pythonw.exe")) &&
+                File.Exists(Path.Combine(installDir, "convert_webp.py")) &&
+                File.Exists(Path.Combine(installDir, "Uninstall.exe"));
+            if (Directory.Exists(installDir) && !existingInstall)
             {
                 string[] entries = Directory.GetFileSystemEntries(installDir);
                 if (entries.Length > 0)
                 {
                     return
-                        "The directory already exists and does not look like a previous installation:\r\n" +
+                        "The directory already exists and is not a WebP to JPEG/PNG installation:\r\n" +
                         installDir +
-                        "\r\n\r\nChoose another directory or empty it.";
+                        "\r\n\r\nChoose another directory or empty it. Existing files were not changed.";
                 }
             }
 

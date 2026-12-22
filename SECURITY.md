@@ -4,7 +4,8 @@
 
 | Version | Supported |
 | --- | --- |
-| 1.x | Yes |
+| 1.0.1 and later | Yes |
+| 1.0.0 | No — upgrade; it bundles Pillow 12.3.0 with known vulnerabilities |
 
 ## Reporting a vulnerability
 

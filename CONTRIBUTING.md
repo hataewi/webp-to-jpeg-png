@@ -5,8 +5,8 @@ Thanks for your interest in **WebP to JPEG/PNG**.
 ## Requirements
 
 - Windows 10/11 x64.
-- Python 3.12 x64 (tested with 3.12.7).
-- Pillow 12.3.0 (from `requirements-build.txt`).
+- Python 3.12 x64 (tested with 3.12.10).
+- Pillow 13.0.0 (from `requirements-build.txt`).
 - .NET Framework 4.8 (`csc.exe`).
 - Windows PowerShell 5.1.
 
@@ -34,7 +34,7 @@ dist\SHA256SUMS.txt
 ```powershell
 python -m pip install -r requirements-build.txt
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build.ps1
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\install-test.ps1 -SetupPath .\dist\WebPToJpegPng-Setup-1.0.0.exe
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\tests\install-test.ps1 -SetupPath .\dist\WebPToJpegPng-Setup-1.0.1.exe
 ```
 
 `install-test.ps1` performs a real per-user install in a temporary directory,

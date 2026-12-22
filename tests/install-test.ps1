@@ -52,9 +52,25 @@ function Cleanup {
     }
 }
 
+function Invoke-Setup([string]$TargetDir) {
+    $dirArg = '/DIR="{0}"' -f $TargetDir
+    return Start-Process -FilePath $setup -ArgumentList @('/S', $dirArg) -Wait -PassThru
+}
+
 try {
+    $guardDir = Join-Path $testRoot 'existing-dir'
+    New-Item -ItemType Directory -Force -Path $guardDir | Out-Null
+    Set-Content -Path (Join-Path $guardDir 'keep.txt') -Value 'keep me' -Encoding UTF8
+    Set-Content -Path (Join-Path $guardDir 'pythonw.exe') -Value 'not really python' -Encoding ASCII
+    $guard = Invoke-Setup $guardDir
+    if ($guard.ExitCode -eq 0) { throw "installer accepted an unrelated non-empty directory" }
+    if (-not (Test-Path (Join-Path $guardDir 'keep.txt'))) { throw "installer deleted files in an unrelated directory" }
+    if ((Get-Content -Raw (Join-Path $guardDir 'keep.txt')).Trim() -ne 'keep me') { throw "installer changed files in an unrelated directory" }
+    if (Test-Path (Join-Path $guardDir 'Uninstall.exe')) { throw "installer wrote into an unrelated directory" }
+    Write-Host "PASS: unrelated directory guard"
+
     Write-Host "Installing $setup to $InstallDir ..."
-    $install = Start-Process -FilePath $setup -ArgumentList @('/S', "/DIR=$InstallDir") -Wait -PassThru
+    $install = Invoke-Setup $InstallDir
     if ($install.ExitCode -ne 0) {
         throw "installer exited with code $($install.ExitCode)"
     }

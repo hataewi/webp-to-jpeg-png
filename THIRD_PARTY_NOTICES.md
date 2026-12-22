@@ -4,18 +4,20 @@ The **WebP to JPEG/PNG** installer redistributes the following third-party
 components so that the application can run without a separate Python or
 Pillow installation.
 
-## Python 3.12.7
+## Python 3.12.10
 
 - Copyright (c) Python Software Foundation.
 - License: PSF License Agreement.
 - Full text: [`LICENSES/Python-3.12.txt`](LICENSES/Python-3.12.txt)
 - <https://www.python.org/>
 
-## Pillow 12.3.0
+## Pillow 13.0.0
 
-- Copyright (c) 2010-2025 Jeffrey A. Clark and contributors.
-- License: Historical Permission Notice and Disclaimer (HPND).
-- Full text: [`LICENSES/Pillow-12.3.0.txt`](LICENSES/Pillow-12.3.0.txt)
+- Copyright (c) 2010 by Jeffrey 'Alex' Clark and contributors.
+- License: MIT-CMU (Python Imaging Library license).
+- Full text: [`LICENSES/Pillow-13.0.0.txt`](LICENSES/Pillow-13.0.0.txt)
+- The license file also covers the third-party libraries bundled in the
+  Pillow wheel (libjpeg-turbo, libpng, FreeType, HarfBuzz, libwebp and others).
 - <https://python-pillow.org/>
 
 ## libwebp
